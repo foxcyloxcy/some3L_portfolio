@@ -159,8 +159,29 @@ a:focus-visible,button:focus-visible{outline:3px solid #603A2D;outline-offset:4p
   </div>
 </section>
 <section class="content wrap" id="skills"><span class="eyebrow">Toolkit</span><h2 class="section-title">Technologies & strengths</h2><p class="description">A broad foundation in product engineering, with more recent specialization in AI integration, real-time communication and cloud architecture.</p><div class="tags"><span class="tag">React / Next.js</span><span class="tag">Vue.js</span><span class="tag">TypeScript / JavaScript</span><span class="tag">Node.js / NestJS</span><span class="tag">PHP / Laravel</span><span class="tag">PostgreSQL / MySQL</span><span class="tag">REST / GraphQL</span><span class="tag">Supabase</span><span class="tag">AI agents</span><span class="tag">LiveKit / SIP / VoIP</span><span class="tag">Vapi</span><span class="tag">OCR &amp; Document processing</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Vercel</span><span class="tag">GitHub Actions / CI/CD</span><span class="tag">Architecture</span><span class="tag">Technical leadership</span></div></section>
-<section class="content wrap" id="contact"><span class="eyebrow">Connect</span><h2 class="section-title">Let's build something useful.</h2><p class="description">Connect with me to discuss AI-powered products, engineering leadership or full-stack software development.</p><div class="buttons"><a class="button primary" href="https://www.linkedin.com/in/lucky-llemos-866286200/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button" href="https://github.com/foxcyloxcy" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></section></main><footer><div class="wrap">© <span id="year">2026</span> Lucky Llemos · Built with care.</div></footer><script>
+<section class="content wrap contact-section" id="contact">
+  <h2 class="section-title">Let's build something useful.</h2>
+  <p class="description">Have an AI integration, product, engineering leadership opportunity or business workflow in mind? Let's talk.</p>
+  <div class="contact-layout">
+    <div class="contact-details">
+      <h3>Get in touch</h3>
+      <a class="contact-email" href="mailto:luckyllemos0909@gmail.com">luckyllemos0909@gmail.com</a>
+      <button id="copy-email" class="copy-email" type="button" hidden>Copy email</button>
+      <span id="contact-status" class="contact-status" role="status" aria-live="polite"></span>
+      <div class="contact-links"><a class="button primary" href="./assets/Lucky-Llemos-Resume.pdf" download>Download résumé ↓</a><a class="button" href="https://www.linkedin.com/in/lucky-llemos-866286200/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button" href="https://github.com/foxcyloxcy" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      <p class="subtle">Based in the Philippines · Working with teams internationally.</p>
+    </div>
+    <form id="inquiry-form" class="inquiry-form" hidden>
+      <h3>Tell me about your project</h3>
+      <div class="inquiry-fields"><label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Name"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="you@example.com"></label></div>
+      <label>What are you looking for?<select name="topic"><option>AI integration or automation</option><option>Full-stack product development</option><option>Engineering leadership opportunity</option><option>Something else</option></select></label>
+      <label>Project or opportunity details<textarea name="message" required minlength="10" maxlength="1500" rows="4" placeholder="What are you building, and how can I help?"></textarea></label>
+      <button class="button primary" type="submit">Open email draft ↗</button>
+      <p class="subtle">Opens your email app with a draft. Nothing is sent or stored by this website.</p>
+    </form>
+  </div>
+</section></main><footer><div class="wrap">© <span id="year">2026</span> Lucky Llemos · Built with care.</div></footer><script>
 document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.expand').forEach(b=>b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));document.getElementById(b.getAttribute('aria-controls')).hidden=open}));
 /* Scene renderer now in time-ambience.js */
-</script><script src="./moon-phase.js?v=20261102-lunar" defer></script><script src="./coffee-bean-styles.js?v=20261102-beans5" defer></script><script src="./time-ambience.js?v=philippine-clock" defer></script><script src="./portfolio-ui.js?v=3" defer></script><script src="./project-gallery.js?v=3" defer></script><script src="./engineering.js?v=3" defer></script></body></html>
+</script><script src="./moon-phase.js?v=20261102-lunar" defer></script><script src="./coffee-bean-styles.js?v=20261102-beans5" defer></script><script src="./time-ambience.js?v=philippine-clock" defer></script><script src="./portfolio-ui.js?v=3" defer></script><script src="./project-gallery.js?v=3" defer></script><script src="./engineering.js?v=3" defer></script><script src="./contact.js?v=3" defer></script></body></html>
