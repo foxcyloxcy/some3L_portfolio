@@ -56,10 +56,16 @@ class PortfolioChecks(unittest.TestCase):
         for item in ['CallableAI','Reloved','TalentSage','Strava running highlights','Trophy Case','Learn · Lead · Launch']:
             self.assertIn(item,HTML)
     def test_removed_content(self):
+        self.assertNotIn('id="lab"',HTML)
+        self.assertNotIn('href="#lab"',HTML)
         self.assertNotIn('id="skills"',HTML)
         self.assertNotIn('href="#skills"',HTML)
         self.assertNotIn('data-project="7"',HTML)
         self.assertNotIn("Space Impact Browser",HTML)
+    def test_each_project_has_walkthrough_link(self):
+        links=[a for t,a in PAGE.tags if t=='a' and 'project-workflow' in a.get('class','').split()]
+        self.assertEqual(len(links),9)
+        self.assertEqual(len({a['href'] for a in links}),9)
     def test_photo_free_hero_and_metadata(self):
         self.assertNotIn('portrait-stage',HTML)
         self.assertNotIn('lucky-portrait',HTML)

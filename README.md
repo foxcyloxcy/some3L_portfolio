@@ -47,9 +47,9 @@ The existing production site is served from the separate `gh-pages` branch. This
 The older React implementation and related assets remain in the repository for historical reference.
 
 
-## Interactive engineering lab
+## Interactive project walkthroughs
 
-The live homepage stays dependency-free. Its lab links open a separate React 18 + Vite bundle under `lab/`; individual simulations load on demand. The architecture demo defaults to accessible 2D controls and only fetches React Three Fiber / Three.js when visitors select 3D.
+Each of the nine remaining portfolio project cards includes a **How it works · 3D** link. The homepage stays dependency-free; a dedicated React 18 + Vite page under `lab/` loads a shared React Three Fiber / Three.js renderer, with a keyboard-accessible 2D alternative.
 
 ```sh
 npm ci --legacy-peer-deps
@@ -58,9 +58,6 @@ npm run lab:test
 npm run lab:build
 ```
 
-- Voice: deterministic booking, timeout, and handoff with event trace.
-- Architecture: inspectable service topology and traceable routes in 2D and optional interactive 3D.
-- Documents: synthetic receipt text and extraction fixtures, field inspection and arithmetic validation; not live OCR.
-- LuckyMe: sample transactions, cycles, and detergent/fabcon count reconciliation; no live data.
+The renderer uses independent, small workflow modules in `lab/src/workflows/`, one per project. These are plain-language, illustrative workflows rather than exact production infrastructure, external calls, or live business data. The former separate lab scenarios, the Skills section, and the Space Impact portfolio listing have been removed. Existing links to the earlier voice, architecture, document and laundry lab tabs resolve to the new project walkthroughs.
 
-All demo data is synthetic, in memory, and never submitted to an external service. React state drives the interaction; no server actions, API credentials, microphone access or live AI calls. The PR workflow builds and uploads `portfolio-lab-build`, exercises each lab at three viewport widths in both themes, and tests desktop WebGL using Chromium. Publish the artifact contents to `gh-pages/lab/` (not the uncompiled source) alongside the main page changes. Keep the feature commits separate; use a merge commit rather than squash when merging.
+The PR workflow validates the project data, builds and uploads `portfolio-lab-build`, exercises all nine projects at three viewport widths in both themes, and tests all nine desktop 3D scenes plus a mobile 3D scene in Chromium. Publish the artifact contents to `gh-pages/lab/` alongside the main page changes, removing obsolete built assets. Keep feature commits separate and use a merge commit rather than squash.
