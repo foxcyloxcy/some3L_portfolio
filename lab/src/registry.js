@@ -5,4 +5,4 @@ export const labs = [
   { id:'document', title:'Document Intelligence', short:'Document AI', category:'OCR · Validation', description:'Inspect extracted fields and resolve uncertainty.' },
   { id:'laundry', title:'LuckyMe Operations', short:'Business app', category:'Product · Data integrity', description:'Record a sale and reconcile consumable stock.' }
 ];
-export const loaders = { voice:()=>import('./VoiceLab.jsx'), architecture:()=>import('./ArchitectureLab.jsx'), document:()=>import('./DocumentLab.jsx') };
+export const loaders = { voice:()=>import('./VoiceLab.jsx'), architecture:()=>import('./ArchitectureLab.jsx'), document:()=>import('./DocumentLab.jsx'), laundry:()=>import('./LaundryLab.jsx') };
