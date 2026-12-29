@@ -58,10 +58,7 @@ main,footer{z-index:auto}
 .mini-workflow span{flex:1;min-width:0;background:#ffffff12;border:1px solid #f2ce9060;color:#fff5df;padding:10px 5px;text-align:center;border-radius:8px;font-size:.72rem;line-height:1.25;font-weight:650}
 .mini-workflow i{font-style:normal;font-size:1rem;color:#eac288}
 .workflow-visual small{color:#f4dab2;font-size:.7rem;text-align:center}
-.laundry-visual{background:linear-gradient(135deg,#22586d,#103344);color:#f2ffff}
-.laundry-visual-brand{font-weight:650;font-size:1.25rem;letter-spacing:-.025em}
-.laundry-visual-brand strong{color:#c4e5f2}
-.laundry-visual small{color:#d4eaf1}
+.preview-label{position:absolute;bottom:8px;right:8px;padding:4px 8px;border-radius:6px;background:#201613e8;color:#fff8e9;font-size:.68rem;font-weight:750;line-height:1.4}
 .project-grid .project-card .project-actions{padding-top:15px;margin-top:auto}
 .project-grid .project-actions a,.project-grid .project-actions .subtle{font-size:.84rem}
 .featured-project .project-card>.card-visual{display:none}

@@ -28,6 +28,7 @@ Open http://localhost:4173/. Force a design mode with `?theme=day` or `?theme=ni
 - `assets/lucky-portrait.webp`: optimized copy of the existing repository portrait (`src/assets/logo.png`).
 - `payple-preview.jpg`: existing Payple product screenshot.
 - `assets/project-element.webp`: actual calculator screenshot from `foxcyloxcy/periodic-table-calculator/docs/evidence/nacl-clear.png`.
+- `assets/project-luckyme.webp`: screenshot of the pinned original public LuckyMe application, captured from an isolated local server and seeded with synthetic sample records. It does not represent the latest production UI or actual shop records.
 - Reloved, TalentSage and Audio Recording artwork: optimized copies of existing repository assets.
 - Other tiles are explicitly labeled workflow illustrations instead of fabricated screenshots, and no employer configuration or business/customer records are displayed.
 
