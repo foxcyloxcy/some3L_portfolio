@@ -1,0 +1,81 @@
+name: Portfolio visual and performance QA
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+      - name: Check out the live portfolio baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 24a96bdcc3eb9eb2147a109779e445d9245c131d
+          path: baseline
+      - name: Check out the public LuckyMe demo source
+        uses: actions/checkout@v4
+        with:
+          repository: foxcyloxcy/luckyme-laundry
+          ref: b4a5afca90efda0597d176ce43b3e1964803a697
+          path: laundry-demo
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Static checks
+        run: python3 candidate/tests/test_portfolio.py
+      - name: Install isolated QA tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-qa" playwright@1.51.1 lighthouse@12.4.0
+          node "$RUNNER_TEMP/portfolio-qa/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Browser interactions and before/after Lighthouse reports
+        env:
+          QA_OUTPUT: ${{ github.workspace }}/qa-output
+        run: |
+          mkdir -p "$QA_OUTPUT"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory candidate > /tmp/portfolio-candidate.log 2>&1 &
+          CANDIDATE_PID=$!
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory baseline > /tmp/portfolio-baseline.log 2>&1 &
+          BASELINE_PID=$!
+          trap 'kill "$CANDIDATE_PID" "$BASELINE_PID" || true' EXIT
+          for port in 4173 4174; do curl --fail --retry 6 --retry-delay 1 --retry-connrefused "http://127.0.0.1:$port/" > /dev/null; done
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/portfolio-qa/node_modules/playwright"
+          node candidate/tests/browser-qa.cjs
+          LAUNDRY_SOURCE="$GITHUB_WORKSPACE/laundry-demo" node candidate/tests/capture-laundry.cjs
+          export CHROME_PATH="$(node -e "console.log(require(process.env.PLAYWRIGHT_MODULE).chromium.executablePath())")"
+          LH="$RUNNER_TEMP/portfolio-qa/node_modules/.bin/lighthouse"
+          for device in mobile desktop; do
+            for version in baseline candidate; do
+              port=4173
+              if [ "$version" = baseline ]; then port=4174; fi
+              args=()
+              if [ "$device" = desktop ]; then args+=(--preset=desktop); fi
+              "$LH" "http://127.0.0.1:$port/?theme=day" --quiet --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="$QA_OUTPUT/${version}-${device}.json" "${args[@]}"
+            done
+          done
+          node - <<'JS' | tee "$QA_OUTPUT/lighthouse-summary.md" >> "$GITHUB_STEP_SUMMARY"
+          const fs=require('fs'), p=process.env.QA_OUTPUT;
+          console.log('## Lighthouse lab comparison (day theme)');
+          console.log('| Device | Metric | Live baseline | Candidate | Delta |\n|---|---|---:|---:|---:|');
+          for(const device of ['mobile','desktop']){
+            const old=JSON.parse(fs.readFileSync(p+'/baseline-'+device+'.json'));
+            const next=JSON.parse(fs.readFileSync(p+'/candidate-'+device+'.json'));
+            for(const key of ['performance','accessibility','best-practices','seo']){
+              const a=Math.round(old.categories[key].score*100),b=Math.round(next.categories[key].score*100);
+              console.log('| '+device+' | '+key+' | '+a+' | '+b+' | '+(b-a)+' |');
+            }
+          }
+          JS
+      - name: Upload screenshots and Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-qa
+          path: qa-output
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,136 +1,47 @@
-<div align="center">
+# Lucky Llemos — Professional portfolio
 
-![Banner](https://capsule-render.vercel.app/api?type=waving&color=gradient&height=200&section=header&text=Portfolio%20Website%20V2&fontSize=80&animation=fadeIn&fontAlignY=35)
+A standalone, responsive portfolio for a Lead AI Developer and Full Stack Engineer. The website uses vanilla HTML, CSS and JavaScript so the active experience does not require the legacy React application's dependencies.
 
-<p align="center">
-  <a href="#features">Features</a> •
-  <a href="#demo">Demo</a> •
-  <a href="#screenshots">Screenshots</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#tech-stack">Tech Stack</a>
-</p>
+**Live:** https://foxcyloxcy.github.io/some3L_portfolio/
 
-[![GitHub license](https://img.shields.io/github/license/lohitkolluri/Portfolio?style=flat-square)](LICENSE)
-[![Website](https://img.shields.io/website?style=flat-square&url=https%3A%2F%2Fportfolio-lohit.vercel.app)](https://portfolio-lohit.vercel.app)
-[![Made with React](https://img.shields.io/badge/Made%20with-React-61DAFB?style=flat-square&logo=react)](https://reactjs.org)
+## Preview locally
 
-<p align="center">A modern, responsive portfolio website showcasing professional experience, projects, and skills. Built with React, Vite, and Tailwind CSS, featuring smooth animations and interactive 3D elements. ✨</p>
+From the repository root:
 
-</div>
-
-## ✨ Features
-
-<div align="center">
-
-```mermaid
-mindmap
-  root((Portfolio Website))
-    User Interface
-      Responsive Design
-      Smooth Animations
-      Interactive 3D Elements
-    Sections
-      About Me
-      Experience
-      Projects
-      Contact
-    Technical Features
-      React with Vite
-      Tailwind CSS Styling
-      EmailJS Integration
-    Integrations
-       Email Contact
-      Project Showcase
+```sh
+python3 -m http.server 4173
 ```
 
-</div>
+Open http://localhost:4173/. Force a design mode with `?theme=day` or `?theme=night`; otherwise the palette follows Philippines local time.
 
-## 🚀 Demo
+## Content and interactions
 
-Experience the live portfolio at [some3L_portfolio](https://foxcyloxcy.github.io/some3L_portfolio/)
+- Original coffee-inspired day / night themes, live Philippine clock, and the existing Strava highlights.
+- Authentic repository portrait with subtle pointer movement (fine pointers only; respects reduced motion).
+- Visual project gallery, category filtering, and an expanded case-study spotlight.
+- Engineering ecosystem with links into matching case studies; illustrative flows are deliberately generic, not employer architecture diagrams.
+- Public contact email and a mail-client draft form. There is no form backend, stored submission, tracking or automatic send.
+- Updated one-page résumé in `assets/Lucky-Llemos-Resume.pdf`; generated from the existing public career history and current portfolio. It omits the old phone number. To regenerate, install `reportlab` and run `python3 scripts/build_resume.py`.
 
-## 🛠️ Installation
+## Preview artwork
 
-2️⃣ Navigate to project directory:
+- `assets/lucky-portrait.webp`: optimized copy of the existing repository portrait (`src/assets/logo.png`).
+- `payple-preview.jpg`: existing Payple product screenshot.
+- `assets/project-element.webp`: actual calculator screenshot from `foxcyloxcy/periodic-table-calculator/docs/evidence/nacl-clear.png`.
+- `assets/project-luckyme.webp`: screenshot of the pinned original public LuckyMe application, captured from an isolated local server and seeded with synthetic sample records. It does not represent the latest production UI or actual shop records.
+- Reloved, TalentSage and Audio Recording artwork: optimized copies of existing repository assets.
+- Other tiles are explicitly labeled workflow illustrations instead of fabricated screenshots, and no employer configuration or business/customer records are displayed.
 
-```bash
-cd Portfolio-Website
+## QA
+
+```sh
+python3 tests/test_portfolio.py
 ```
 
-3️⃣ Install dependencies:
+The pull-request workflow additionally checks the hero, navigation, filters, spotlight, ecosystem, contact draft validation and résumé at desktop, tablet and mobile sizes in both themes. It records screenshots and Lighthouse lab comparisons against the live pre-change `gh-pages` commit (`24a96bd`). Results are available in the GitHub Actions summary and `portfolio-qa` artifact. Lab scores are not real-user field metrics.
 
-```bash
-npm install
-```
+## Deployment
 
-4️⃣ Run development server:
+The existing production site is served from the separate `gh-pages` branch. This improvement is reviewed against `main`. After approval/merge, publish the approved static files and their local assets to the existing Pages branch, preserving its existing deployment configuration; do not use the legacy Vite deploy script for this standalone page without checking its output.
 
-```bash
-npm run dev
-```
-
-4️⃣ Deploy to gh-pages:
-```
-npm run deploy
-```
-
-5️⃣ Open in browser:
-
-- Visit [http://localhost:3000](http://localhost:3000)
-
-## 💻 Tech Stack
-
-<table align="center">
-  <tr>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=react" width="48" height="48" alt="React" />
-      <br>React
-    </td>
-      <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=vite" width="48" height="48" alt="Vite" />
-      <br>Vite
-    </td>
-    <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=tailwind" width="48" height="48" alt="Tailwind CSS" />
-      <br>Tailwind CSS
-    </td>
-      <td align="center" width="96">
-      <img src="https://skillicons.dev/icons?i=threejs" width="48" height="48" alt="Three.js" />
-      <br>Three.js
-    </td>
-  </tr>
-</table>
-
-## ⚡ Core Features
-
-- 📱 Responsive Design
-
-  - Mobile-first approach
-  - Seamless experience across all devices
-  - Adaptive layouts and components
-
-- 🎯 Dynamic Content
-
-  - Interactive project showcase
-  - Engaging experience section
-  - Animated skill representations
-
-- 🎨 Modern UI/UX
-
-  - Smooth Framer Motion animations
-  - Intuitive navigation
-  - Clean and professional design
-  - Interactive 3D elements using Three.js
-
-- ✉️ Email Integration
-  - Contact form using EmailJS
-
-## 📄 License
-
-<div align="center">
-
-<!-- MIT License © [Lohit Kolluri](LICENSE) -->
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer" width="100%"/>
-
-</div>
+The older React implementation and related assets remain in the repository for historical reference.
