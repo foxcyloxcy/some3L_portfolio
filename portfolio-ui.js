@@ -1,6 +1,5 @@
 (() => {
   'use strict';
-  document.documentElement.classList.add('js');
   const nav = document.querySelector('.site-nav');
   const menu = document.querySelector('.nav-menu-toggle');
   const navLinks = [...document.querySelectorAll('.navlinks a')];
