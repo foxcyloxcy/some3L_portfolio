@@ -19,6 +19,7 @@ fs.mkdirSync(output,{recursive:true});
         await page.goto(origin+'/?theme='+theme,{waitUntil:'networkidle'});
         assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
         assert.ok(await page.locator('.portrait-surface img').evaluate(img=>img.complete&&img.naturalWidth>0),'portrait loaded');
+        assert.ok(await page.locator('.portrait-surface').evaluate(el=>getComputedStyle(el).backgroundImage.startsWith('linear-gradient(')&&getComputedStyle(el,'::before').content==='none'),'portrait backdrop is matte studio gradient with no rings');
         assert.ok(await page.locator('#time-pill').isVisible(),'clock visible');
         assert.equal(await page.locator('.project-grid .project-card').count(),10);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal overflow at '+viewport.name);
