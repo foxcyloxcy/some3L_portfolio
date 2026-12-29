@@ -36,6 +36,7 @@ const projects=[
     await page.locator('.scene-label').first().waitFor({timeout:30000});
     assert.ok(await canvas.evaluate(c=>c.width>0&&c.height>0),'WebGL canvas size');
     assert.equal(await page.locator('.scene-label').count(),await page.locator('.service-list button').count(),'all service labels rendered');
+    if(device==='mobile'){assert.equal(await page.locator('.scene-label:visible').count(),1,'only active 3D label shown on narrow screens')}
     await fit();
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(output,'workflow-'+device+'-'+theme+'-'+id+'-3d.png'),fullPage:true});
@@ -43,6 +44,7 @@ const projects=[
    await page.getByRole('button',{name:'2D',exact:true}).click();
    await page.locator('.topology2d').waitFor();
    await fit();
+   if(device==='mobile'){assert.equal(await page.locator('.topology2d button span:visible').count(),1,'mobile graph avoids overlapping text')}
    const services=page.locator('.service-list button');assert.ok(await services.count()>=5);
    assert.equal(await page.locator('.topology2d svg line').count()>=4,true);
    const initial=await page.locator('.event-name').innerText();
