@@ -20,7 +20,7 @@ fs.mkdirSync(output,{recursive:true});
    assert.equal(await page.locator('html').getAttribute('data-theme'),theme);
    const next=async n=>{for(let i=0;i<n;i++)await page.getByRole('button',{name:'Next step'}).click()};
    const outcome=async expected=>{assert.match(await page.locator('.result-strip').innerText(),expected)};
-   const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),device+' layout overflows');
+   const fit=async()=>{const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].map(e=>({name:e.tagName,class:String(e.className),right:e.getBoundingClientRect().right})).filter(e=>e.right>innerWidth+2).slice(0,10)}));assert.ok(overflow.scroll<=overflow.width+2,device+' '+page.url()+' layout overflows '+JSON.stringify(overflow));};
    const screenshot=async lab=>{await fit();await page.screenshot({path:path.join(output,'lab-'+device+'-'+theme+'-'+lab+'.png'),fullPage:true})};
    await page.getByRole('button',{name:'Run call'}).click();
    await page.getByRole('button',{name:/Pause/}).click();
