@@ -14,7 +14,7 @@ class SceneBoundary extends React.Component{
 function Walkthrough({workflow,theme}){
  const [index,setIndex]=useState(0),[playing,setPlaying]=useState(false),[view,setView]=useState('3d');
  const last=workflow.steps.length-1,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- useEffect(()=>{if(!playing)return;if(index===last){setPlaying(false);return}const timeout=setTimeout(()=>setIndex(i=>Math.min(last,i+1)),2200);return()=>clearTimeout(timeout)},[playing,index,last]);
+ useEffect(()=>{if(!playing)return;if(index===last){const finish=setTimeout(()=>setPlaying(false),1400);return()=>clearTimeout(finish)}const timeout=setTimeout(()=>setIndex(i=>Math.min(last,i+1)),2200);return()=>clearTimeout(timeout)},[playing,index,last]);
  const choose=i=>{setIndex(Math.max(0,Math.min(last,i)));setPlaying(false)};
  const play=()=>{if(playing){setPlaying(false);return}if(index===last)setIndex(0);setPlaying(true)};
  const step=workflow.steps[index];

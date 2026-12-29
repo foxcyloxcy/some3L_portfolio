@@ -20,7 +20,7 @@ function StepNode({node,index,active,visited,onSelect,night}){
   <mesh position={[0,.56,0]} onClick={event=>{event.stopPropagation();onSelect(index)}} onPointerOver={event=>{event.stopPropagation();document.body.style.cursor='pointer'}} onPointerOut={()=>{document.body.style.cursor=''}}>
    <Shape role={node.role}/><meshStandardMaterial color={node.color} emissive={node.color} emissiveIntensity={active?.56:visited?.14:.04} roughness={.32} metalness={.16}/>
   </mesh>
-  <Html center position={[0,1.29,0]} style={{pointerEvents:'none'}}><div className={'scene-label '+(active?'active':'')}><span>{index+1}</span>{node.name}</div></Html>
+  <Html center position={[0,1.29,0]} style={{pointerEvents:'none'}}><div className={'scene-label '+(active?'active':'')}><span className="scene-label-number">{index+1}</span><span className="scene-label-text">{node.name}</span></div></Html>
  </group>;
 }
 function Transfer({nodes,index,playing}){
@@ -50,7 +50,7 @@ export default function Scene3D({workflow,theme,index,playing,onSelect,fallback}
    <color attach="background" args={[night?'#231915':'#eae1d3']}/><ambientLight intensity={1.1}/><directionalLight position={[3,7,5]} intensity={1.3}/>
    <CameraFit/>
    <gridHelper args={[13,26,night?'#775a47':'#aa947a',night?'#3d2d24':'#d0c2ad']} position={[0,-.26,0]}/>
-   {nodes.slice(1).map((node,i)=><Line key={i} points={[nodes[i].position,node.position].map(([x,_,z])=>[x,.025,z])} color={i===index-1?'#f1a733':i<index-1?'#55a889':night?'#886e5a':'#ab9780'} lineWidth={i===index-1?5:i<index?3:1.7}/>)}
+   {nodes.slice(1).map((node,i)=><Line key={i} points={[nodes[i].position,node.position].map(([x,_,z])=>[x,.14,z])} color={i===index-1?'#f1a733':i<index-1?'#55a889':night?'#b69779':'#8b775f'} lineWidth={i===index-1?5:i<index?3.6:2.5}/>)}
    {nodes.map((node,i)=><StepNode key={node.id} node={node} index={i} active={i===index} visited={i<index} onSelect={onSelect} night={night}/>)}
    <Transfer nodes={nodes} index={index} playing={playing}/><OrbitControls makeDefault enablePan={false} minDistance={5.5} maxDistance={23} maxPolarAngle={Math.PI/2.15}/>
   </Canvas>

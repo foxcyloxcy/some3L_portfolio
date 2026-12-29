@@ -36,6 +36,7 @@ const projects=[
     await page.locator('.scene-label').first().waitFor({timeout:30000});
     assert.ok(await canvas.evaluate(c=>c.width>0&&c.height>0),'WebGL canvas size');
     assert.equal(await page.locator('.scene-label').count(),5,'all labels rendered');
+    if(device==='mobile'){assert.equal(await page.locator('.scene-label-text:visible').count(),1,'only active step text is shown in narrow 3D viewport');}
     await fit();
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(output,'workflow-'+device+'-'+theme+'-'+id+'-3d.png'),fullPage:true});
