@@ -6,7 +6,7 @@ nodes:[
  n('rules','Cycle rules','process',0,-1.6,'Business rules','Maps full service to one wash and one dry; wash uses a standard detergent and fabcon dose.'),
  n('counts','Stock counts','person',-1.5,1.7,'Physical inventory','Records opening, deliveries and closing counts.'),
  n('db','Records','data',1.6,-1.6,'Persistent records','Keeps logged sales and inventory records by day.'),
- n('reconcile','Reconciliation','ai',1.1,1.4,'Variance calculation','Compares inferred standard consumable usage with logged wash cycles.','Reconcile'),
+ n('reconcile','Reconciliation','process',1.1,1.4,'Variance calculation','Compares inferred standard consumable usage with logged wash cycles.','Reconcile'),
  n('report','Daily report','output',3.2,0,'Reporting','Shows reconciled quantities or flags a discrepancy.'),
  n('review','Manager review','review',3.2,2.1,'Correction','Investigates differences before adjusting records.','Review')],
 edges:[['staff','sale'],['staff','counts'],['sale','rules'],['rules','db'],['counts','reconcile'],['db','reconcile'],['reconcile','report'],['report','review']],
