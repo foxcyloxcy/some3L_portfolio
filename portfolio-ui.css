@@ -1,0 +1,37 @@
+/* Progressive, responsive portfolio enhancements. Theme tokens come from time-theme.css. */
+:root{--panel:#fffff8;--panel-soft:#f5ead6;--panel-line:#9a765644;--ink:#27130f;--label:#795139}
+:root[data-theme=night]{--panel:#2b1714;--panel-soft:#422820;--panel-line:#edc78735;--ink:#fff8e9;--label:#e8c898}
+.wrap{width:min(1180px,calc(100% - 48px))}
+html{scroll-padding-top:96px}
+body{isolation:isolate;line-height:1.65}
+#ambient{opacity:.14;z-index:-1}
+body:before{z-index:-2;opacity:.65}
+main,footer{z-index:auto}
+.skip-link{position:fixed;z-index:99;top:8px;left:8px;transform:translateY(-150%);padding:12px 18px;background:var(--button);color:var(--button-text);border-radius:10px}
+.skip-link:focus{transform:none}
+.site-nav{min-height:76px;gap:20px}
+.site-nav .navlinks{gap:20px;align-items:center}
+.navlinks a{white-space:nowrap;position:relative;padding:6px 0}
+.navlinks a[aria-current=location]:after{content:"";position:absolute;bottom:0;left:0;right:0;border-bottom:2px solid var(--accent)}
+.nav-menu-toggle{display:none;color:var(--text);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:750}
+.hero{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(260px,.72fr);gap:clamp(32px,5vw,76px);min-height:clamp(590px,81vh,800px);padding:74px 0 64px;align-items:center}
+.hero-copy{min-width:0}
+.hero h1{font-size:clamp(3.1rem,5.9vw,6rem);letter-spacing:-.075em;line-height:1.01;margin:16px 0 23px}
+.hero h1 em{display:block}
+.hero .intro{max-width:670px;font-size:clamp(1.02rem,1.65vw,1.24rem)}
+.hero .buttons{margin-top:26px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:6px 17px;border-top:1px solid var(--line);margin:30px 0 0;padding-top:15px;color:var(--muted);font-size:.86rem}
+.hero-proof strong{color:var(--text);font-weight:800}
+.portrait-stage{margin:0;position:relative;min-width:0;perspective:900px}
+.portrait-surface{position:relative;isolation:isolate;aspect-ratio:4/4.35;border:1px solid var(--panel-line);border-radius:34px;overflow:hidden;background:radial-gradient(circle at 55% 38%,#FEE09A 0%,#e6c18e 24%,#b58054 59%,#603A2D 100%);box-shadow:0 24px 65px var(--shadow);transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .24s ease-out}
+:root[data-theme=night] .portrait-surface{background:radial-gradient(circle at 55% 38%,#bc8655 0%,#75462e 35%,#391b13 69%,#20100c 100%)}
+.portrait-surface:before{content:"";position:absolute;z-index:-1;width:75%;aspect-ratio:1;border:1px solid #fff8d64d;border-radius:50%;left:12.5%;top:10%;box-shadow:0 0 0 21px #fff8d615,0 0 0 44px #fff8d610}
+.portrait-surface img{position:absolute;bottom:0;left:50%;width:100%;height:92%;object-fit:contain;object-position:bottom;transform:translateX(-50%) translate(var(--portrait-x,0px),var(--portrait-y,0px));transition:transform .26s ease-out}
+.portrait-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px 0;color:var(--muted);font-size:.85rem}
+.portrait-caption strong{font-size:1rem;color:var(--text)}
+.portrait-caption span{text-align:right}
+:root[data-theme=night] #ambient{opacity:.26}
+@media(max-width:990px){.site-nav .navlinks{gap:12px}.hero{gap:32px}.portrait-surface{border-radius:24px}}
+@media(max-width:760px){.wrap{width:calc(100% - 34px)}html{scroll-padding-top:90px}.site-nav{display:flex;align-items:center;flex-direction:row;flex-wrap:wrap;min-height:64px;gap:8px;padding:10px 0}.site-nav-brand{flex:1;gap:8px}.js .nav-menu-toggle{display:block}.site-nav .navlinks{width:100%;justify-content:initial;gap:5px 17px;padding:6px 0}.js .site-nav:not([data-menu-open]) .navlinks{display:none}.hero{grid-template-columns:1fr;gap:25px;padding:44px 0 34px;min-height:0}.hero h1{font-size:clamp(2.85rem,10.8vw,4.7rem);margin:14px 0 18px}.hero .intro{font-size:1.04rem}.hero-proof{margin-top:23px}.portrait-stage{width:min(100%,400px);margin:auto}.portrait-surface{aspect-ratio:4/3.8}.portrait-surface img{height:96%}}
+@media(max-width:380px){.site-nav-brand .time-pill{font-size:.62rem;padding:3px 7px;gap:4px}.hero .buttons{gap:8px}.button{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.portrait-surface,.portrait-surface img{transform:none;transition:none}.portrait-surface img{transform:translateX(-50%)}}
