@@ -39,14 +39,14 @@
    if(!ctx)return;
    cancelAnimationFrame(raf);
    w=innerWidth;h=innerHeight;
-   const pixelRatio=Math.min(devicePixelRatio||1,2);
+   const pixelRatio=Math.min(devicePixelRatio||1,w<760?1.5:2);
    canvas.width=Math.round(w*pixelRatio);canvas.height=Math.round(h*pixelRatio);
    ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
-   beans=Array.from({length:Math.min(28,Math.max(11,Math.floor(w*h/56000)))},()=>({
+   beans=Array.from({length:Math.min(18,Math.max(7,Math.floor(w*h/79000)))},()=>({
      x:rand(12,w-12),y:rand(0,h+80),size:rand(9,22),speed:rand(5,15),
      sway:rand(7,24),phase:rand(0,7),rotation:rand(-.6,.6),opacity:rand(.16,.27),variant:window.PortfolioCoffee.randomVariant()
    }));
-   stars=Array.from({length:Math.min(110,Math.max(36,Math.floor(w*h/14000)))},(_,i)=>({
+   stars=Array.from({length:Math.min(78,Math.max(24,Math.floor(w*h/19500)))},(_,i)=>({
      x:rand(0,w),y:rand(0,h),r:rand(.55,1.9),phase:rand(0,7),speed:rand(.4,1.4),cross:i%18===0
    }));
    clouds=Array.from({length:w<600?2:4},(_,i)=>({
@@ -117,7 +117,8 @@
    moon(t);clouds.forEach(c=>cloud(c,t));
  }
  function frame(now){
-   if(now-last>32){draw(now);last=now;}
+   const interval=scrollY>h ? 110 : 48;
+   if(now-last>interval){draw(now);last=now;}
    raf=requestAnimationFrame(frame);
  }
  function begin(){
