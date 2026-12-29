@@ -22,7 +22,7 @@ fs.mkdirSync(output,{recursive:true});
         assert.ok(await page.locator('#home h1').isVisible(),'text-first hero visible');
         assert.ok(await page.locator('#home a[href="#projects"]').isVisible(),'primary action visible');
         assert.ok(await page.locator('#time-pill').isVisible(),'clock visible');
-        assert.equal(await page.locator('.project-grid .project-card').count(),10);
+        assert.equal(await page.locator('.project-grid .project-card').count(),9);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal overflow at '+viewport.name);
         await page.screenshot({path:path.join(output,viewport.name+'-'+theme+'-hero.png')});
         if(viewport.width<=980) {
@@ -42,7 +42,7 @@ fs.mkdirSync(output,{recursive:true});
         await page.locator('#featured-project .project-expand').click();
         assert.equal(await page.locator('#featured-project .project-card').count(),0);
         await page.locator('[data-filter="all"]').click();
-        assert.equal(await page.locator('.project-grid .project-card:visible').count(),10);
+        assert.equal(await page.locator('.project-grid .project-card:visible').count(),9);
         await page.locator('#projects').scrollIntoViewIfNeeded();
         await page.screenshot({path:path.join(output,viewport.name+'-'+theme+'-projects.png')});
         // Local preview assets must decode, including those below the viewport.
@@ -81,3 +81,4 @@ fs.mkdirSync(output,{recursive:true});
     await browser.close();
   }
 })().catch(error=>{console.error(error);process.exitCode=1;});
+

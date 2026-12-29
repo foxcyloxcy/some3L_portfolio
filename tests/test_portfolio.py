@@ -42,19 +42,24 @@ class PortfolioChecks(unittest.TestCase):
                 self.assertIn('noopener',a.get('rel','').split())
     def test_local_project_visuals_and_order(self):
         cards=[a for t,a in PAGE.tags if t=='article' and 'project-card' in a.get('class','').split()]
-        self.assertEqual(10,len(cards))
+        self.assertEqual(9,len(cards))
         self.assertEqual(['3','laundry','0','payple'],[c['data-project'] for c in cards[:4]])
         self.assertEqual(set(c['data-category'] for c in cards),{'ai','business','lab'})
         self.assertNotIn('image.thum.io',HTML)
-        self.assertGreaterEqual(HTML.count('class="card-visual'),10)
+        self.assertGreaterEqual(HTML.count('class="card-visual'),9)
     def test_contact_is_explicit_and_no_external_form_submission(self):
         self.assertIn('Nothing is sent or stored by this website.',HTML)
         self.assertIn('mailto:luckyllemos0909@gmail.com',HTML)
         self.assertIn('id="inquiry-form"',HTML)
         self.assertTrue(any(t=='a' and 'download' in a and a.get('href','').endswith('.pdf') for t,a in PAGE.tags))
     def test_portfolio_content_preserved(self):
-        for item in ['CallableAI','Reloved','TalentSage','Space Impact Browser','Strava running highlights','Trophy Case','Learn · Lead · Launch']:
+        for item in ['CallableAI','Reloved','TalentSage','Strava running highlights','Trophy Case','Learn · Lead · Launch']:
             self.assertIn(item,HTML)
+    def test_removed_content(self):
+        self.assertNotIn('id="skills"',HTML)
+        self.assertNotIn('href="#skills"',HTML)
+        self.assertNotIn('data-project="7"',HTML)
+        self.assertNotIn("Space Impact Browser",HTML)
     def test_photo_free_hero_and_metadata(self):
         self.assertNotIn('portrait-stage',HTML)
         self.assertNotIn('lucky-portrait',HTML)
@@ -76,3 +81,4 @@ class PortfolioChecks(unittest.TestCase):
         for asset in (ROOT/'assets').glob('*.webp'):
             self.assertLess(asset.stat().st_size,150000,asset.name)
 if __name__=='__main__': unittest.main(verbosity=2)
+
