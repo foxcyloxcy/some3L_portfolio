@@ -31,35 +31,45 @@ const projects=[
    assert.equal(await page.getByRole('button',{name:'3D',exact:true}).getAttribute('aria-pressed'),'true');
    const check3D=(device==='desktop'&&theme==='day')||(id==='telephony'&&device==='mobile'&&theme==='night');
    if(check3D){
-    const canvas=page.getByTestId('workflow-canvas').locator('canvas');
+    const canvas=page.getByTestId('architecture-canvas').locator('canvas');
     await canvas.waitFor({timeout:30000});
     await page.locator('.scene-label').first().waitFor({timeout:30000});
     assert.ok(await canvas.evaluate(c=>c.width>0&&c.height>0),'WebGL canvas size');
-    assert.equal(await page.locator('.scene-label').count(),5,'all labels rendered');
-    if(device==='mobile'){assert.equal(await page.locator('.scene-label-text:visible').count(),1,'only active step text is shown in narrow 3D viewport');}
+    assert.equal(await page.locator('.scene-label').count(),await page.locator('.service-list button').count(),'all service labels rendered');
+    if(device==='mobile'){assert.equal(await page.locator('.scene-label:visible').count(),1,'only active 3D label shown on narrow screens')}
     await fit();
     await page.evaluate(()=>window.scrollTo(0,0));
     await page.screenshot({path:path.join(output,'workflow-'+device+'-'+theme+'-'+id+'-3d.png'),fullPage:true});
    }
    await page.getByRole('button',{name:'2D',exact:true}).click();
-   await page.locator('.flat-flow').waitFor();
+   await page.locator('.topology2d').waitFor();
    await fit();
-   const steps=page.locator('.step-progress button');assert.equal(await steps.count(),5);
-   assert.match(await page.locator('.step-count').innerText(),/Step 1 of 5/);
-   await steps.nth(2).click();
-   assert.match(await page.locator('.step-count').innerText(),/Step 3 of 5/);
-   await page.getByRole('button',{name:'Next →',exact:true}).click();
-   assert.match(await page.locator('.step-count').innerText(),/Step 4 of 5/);
-   await page.getByRole('button',{name:'← Previous',exact:true}).click();
-   assert.match(await page.locator('.step-count').innerText(),/Step 3 of 5/);
-   await steps.last().click();assert.ok(await page.getByText('End of workflow',{exact:false}).isVisible());
+   if(device==='mobile'){assert.equal(await page.locator('.topology2d button span:visible').count(),1,'mobile graph avoids overlapping text')}
+   const services=page.locator('.service-list button');assert.ok(await services.count()>=5);
+   assert.equal(await page.locator('.topology2d svg line').count()>=4,true);
+   const initial=await page.locator('.event-name').innerText();
+   await services.last().click();
+   assert.equal(await page.locator('.node-panel h3').innerText(),await services.last().innerText());
+   assert.equal(await page.locator('.event-name').innerText(),initial,'inspecting does not change active event');
+   await page.getByRole('button',{name:'Next event',exact:true}).click();
+   assert.notEqual(await page.locator('.event-name').innerText(),initial);
+   await page.getByRole('button',{name:'Previous event',exact:true}).click();
+   assert.equal(await page.locator('.event-name').innerText(),initial);
+   const next=page.getByRole('button',{name:'Next event',exact:true});
+   while(await next.isEnabled())await next.click();
+   assert.ok(await page.getByText('Simulation complete',{exact:false}).isVisible());
    await page.getByRole('button',{name:'Restart',exact:true}).click();
-   assert.match(await page.locator('.step-count').innerText(),/Step 1 of 5/);
+   assert.equal(await page.locator('.event-name').innerText(),initial);
+   const scenario=page.getByLabel('Choose scenario');
+   await scenario.selectOption({index:1});
+   while(await next.isEnabled())await next.click();
+   assert.ok(await page.getByText('Simulation complete',{exact:false}).isVisible());
+   assert.ok(await page.locator('.trace-events .warning').count()>0||id==='affiliation');
+   await scenario.selectOption({index:0});
    if(id==='telephony'){
-    await page.getByRole('button',{name:'Play walkthrough',exact:false}).click();
-    await page.waitForFunction(()=>document.querySelector('.step-count')?.textContent.includes('Step 2 of 5'));
+    await page.getByRole('button',{name:'Run scenario',exact:false}).click();
+    await page.waitForFunction(()=>document.querySelector('.trace-events')?.children.length>=2);
     await page.getByRole('button',{name:'Pause',exact:false}).click();
-    assert.match(await page.locator('.step-count').innerText(),/Step 2 of 5/);
     await page.getByRole('button',{name:'Restart',exact:true}).click();
    }
    if(id==='laundry'||id==='affiliation'){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(output,'workflow-'+device+'-'+theme+'-'+id+'-2d.png'),fullPage:true})}

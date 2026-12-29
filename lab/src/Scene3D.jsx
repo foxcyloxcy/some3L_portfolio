@@ -1,58 +1,44 @@
-import React,{useEffect,useRef,useMemo} from 'react';
+import React,{useRef,useEffect} from 'react';
 import {Canvas,useFrame,useThree} from '@react-three/fiber';
 import {OrbitControls,Line,Html} from '@react-three/drei';
 import {Vector3} from 'three';
-import {layoutSteps} from './workflow-model.mjs';
+import {getNode,edgeKey} from './workflow-model.mjs';
 
 function Shape({role}){
- if(role==='ai')return <octahedronGeometry args={[.74,0]}/>;
- if(role==='data')return <cylinderGeometry args={[.49,.49,.87,32]}/>;
- if(role==='person')return <sphereGeometry args={[.52,24,20]}/>;
- if(role==='document')return <boxGeometry args={[.9,.20,1.12]}/>;
- if(role==='output')return <icosahedronGeometry args={[.66,0]}/>;
- if(role==='review')return <cylinderGeometry args={[.55,.55,.72,6]}/>;
- return <boxGeometry args={[.94,.82,.94]}/>;
+ if(role==='ai')return <octahedronGeometry args={[.63,0]}/>;
+ if(role==='data')return <cylinderGeometry args={[.36,.36,.65,24]}/>;
+ if(role==='document')return <boxGeometry args={[.72,.23,.8]}/>;
+ if(role==='review')return <cylinderGeometry args={[.41,.41,.65,6]}/>;
+ return <boxGeometry args={[.72,.68,.72]}/>;
 }
-function StepNode({node,index,active,visited,onSelect,night}){
+function Service({node,active,selected,warning,onSelect}){
  return <group position={node.position}>
-  <mesh position={[0,-.12,0]}><cylinderGeometry args={[.78,.91,.22,40]}/><meshStandardMaterial color={night?'#4c352b':'#b8a48d'} roughness={.66}/></mesh>
-  <mesh position={[0,.04,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.63,.76,48]}/><meshBasicMaterial color={active?'#ffbb4a':visited?'#46af87':node.color} transparent opacity={active?1:visited?.8:.28}/></mesh>
-  <mesh position={[0,.56,0]} onClick={event=>{event.stopPropagation();onSelect(index)}} onPointerOver={event=>{event.stopPropagation();document.body.style.cursor='pointer'}} onPointerOut={()=>{document.body.style.cursor=''}}>
-   <Shape role={node.role}/><meshStandardMaterial color={node.color} emissive={node.color} emissiveIntensity={active?.56:visited?.14:.04} roughness={.32} metalness={.16}/>
+  <mesh position={[0,.15,0]} onClick={e=>{e.stopPropagation();onSelect(node.id)}}>
+   <Shape role={node.role}/><meshStandardMaterial color={node.color} emissive={warning?'#e87136':node.color} emissiveIntensity={active?.65:selected?.23:.04} roughness={.34} metalness={.2}/>
   </mesh>
-  <Html center position={[0,1.29,0]} style={{pointerEvents:'none'}}><div className={'scene-label '+(active?'active':'')}><span className="scene-label-number">{index+1}</span><span className="scene-label-text">{node.name}</span></div></Html>
+  <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.24,0]}><ringGeometry args={[.53,.59,32]}/><meshBasicMaterial color={active?(warning?'#ff8656':'#fff1a5'):selected?'#c8aa7c':node.color} transparent opacity={active||selected?1:.45}/></mesh>
+  <Html center position={[0,-.54,0]} style={{pointerEvents:'none'}}><span className={'scene-label '+(active?'active ':'')+(warning?'warning':'')}><span className="scene-label-text">{node.short}</span><span className="scene-label-short">{node.short}</span></span></Html>
  </group>;
 }
-function Transfer({nodes,index,playing}){
- const mesh=useRef(),progress=useRef(0);
- useEffect(()=>{progress.current=playing?0:1},[index,playing]);
- useFrame((_,delta)=>{
-  if(!mesh.current||index<1)return;
-  progress.current=playing?Math.min(1,progress.current+delta/1.25):1;
-  const a=new Vector3(...nodes[index-1].position),b=new Vector3(...nodes[index].position);
-  mesh.current.position.copy(a.lerp(b,progress.current));
-  mesh.current.position.y=.07+Math.sin(progress.current*Math.PI)*.2;
- });
- if(index<1)return null;
- return <mesh ref={mesh} position={[nodes[index].position[0],.07,nodes[index].position[2]]}><sphereGeometry args={[.15,20,16]}/><meshBasicMaterial color="#ffc653"/></mesh>;
+function Packet({workflow,from,to,playing,warning}){
+ const mesh=useRef(),phase=useRef(0);
+ useFrame((_,delta)=>{if(!mesh.current)return;phase.current=playing?Math.min(1,phase.current+delta/1.1):1;const a=new Vector3(...getNode(workflow,from).position),b=new Vector3(...getNode(workflow,to).position);mesh.current.position.copy(a.lerp(b,phase.current));mesh.current.position.y=.24});
+ return <mesh ref={mesh} position={getNode(workflow,playing?from:to).position}><sphereGeometry args={[.15,16,16]}/><meshBasicMaterial color={warning?'#ff8052':'#fff4b0'}/></mesh>;
 }
-function CameraFit(){
+function CameraFit({workflow}){
  const {camera,size}=useThree();
- useEffect(()=>{const aspect=size.width/size.height;const distance=aspect<1.25?1.39:aspect<1.65?1.15:1;camera.position.set(3.9*distance,6.4*distance,9*distance);camera.lookAt(0,0,0);camera.updateProjectionMatrix()},[camera,size.width,size.height]);
+ useEffect(()=>{const aspect=size.width/size.height;const xs=workflow.nodes.map(n=>n.position[0]);const span=Math.max(...xs)-Math.min(...xs);const scale=Math.max(1,span/6.4)*(aspect<1.2?1.06:aspect<1.6?.90:.76);const angle=workflow.id==='telephony'&&aspect>=1.2?[6,6,8]:[2.8,7,9];camera.position.set(...angle.map(v=>v*scale));camera.lookAt(0,0,0);camera.updateProjectionMatrix()},[camera,size.width,size.height,workflow]);
  return null;
 }
-export default function Scene3D({workflow,theme,index,playing,onSelect,fallback}){
- const nodes=useMemo(()=>layoutSteps(workflow.steps),[workflow]);
- const night=theme==='night';
- useEffect(()=>()=>{document.body.style.cursor=''},[]);
- return <div className="scene-canvas" data-testid="workflow-canvas">
-  <Canvas camera={{position:[3.9,6.4,9],fov:43}} dpr={[1,1.5]} gl={{antialias:true}} frameloop={playing?'always':'demand'} fallback={fallback}>
-   <color attach="background" args={[night?'#231915':'#eae1d3']}/><ambientLight intensity={1.1}/><directionalLight position={[3,7,5]} intensity={1.3}/>
-   <CameraFit/>
-   <gridHelper args={[13,26,night?'#775a47':'#aa947a',night?'#3d2d24':'#d0c2ad']} position={[0,-.26,0]}/>
-   {nodes.slice(1).map((node,i)=><Line key={i} points={[nodes[i].position,node.position].map(([x,_,z])=>[x,.14,z])} color={i===index-1?'#f1a733':i<index-1?'#55a889':night?'#b69779':'#8b775f'} lineWidth={i===index-1?5:i<index?3.6:2.5}/>)}
-   {nodes.map((node,i)=><StepNode key={node.id} node={node} index={i} active={i===index} visited={i<index} onSelect={onSelect} night={night}/>)}
-   <Transfer nodes={nodes} index={index} playing={playing}/><OrbitControls makeDefault enablePan={false} minDistance={5.5} maxDistance={23} maxPolarAngle={Math.PI/2.15}/>
-  </Canvas>
- </div>;
+export default function Scene3D({workflow,theme,active,selected,activeEdge,visitedEdges,onSelect,playing,warning,packetKey,fallback}){
+ const night=theme==='night';const [from,to]=activeEdge;const current=from&&edgeKey(from,to);
+ return <div className="scene-canvas" data-testid="architecture-canvas"><Canvas camera={{position:[6,6,8],fov:44}} dpr={[1,1.5]} gl={{antialias:true}} frameloop={playing?'always':'demand'} fallback={fallback}>
+  <color attach="background" args={[night?'#241713':'#eee5d6']}/><ambientLight intensity={.85}/><directionalLight position={[3,7,5]} intensity={1.4}/>
+  <CameraFit workflow={workflow}/>
+  <gridHelper args={[14,28,night?'#725442':'#a28e76',night?'#3c2d27':'#d8c9b5']} position={[0,-.3,0]}/>
+  {workflow.edges.map(([a,b])=>{const key=edgeKey(a,b);return <Line key={key} points={[getNode(workflow,a).position,getNode(workflow,b).position]} color={key===current?(warning?'#e77d48':'#e7aa4c'):visitedEdges.includes(key)?'#55a889':night?'#96765e':'#85705a'} lineWidth={key===current?5:visitedEdges.includes(key)?3:2}/>})}
+  {workflow.nodes.map(n=><Service key={n.id} node={n} active={active===n.id} selected={selected===n.id} warning={active===n.id&&warning} onSelect={onSelect}/>)}
+  {from&&to&&<Packet key={packetKey} workflow={workflow} from={from} to={to} playing={playing} warning={warning}/>}
+  <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={25} maxPolarAngle={Math.PI/2.15}/>
+ </Canvas></div>;
 }

@@ -1,13 +1,16 @@
-export default {
- id:'laundry',cardId:'laundry',order:1,title:'LuckyMe Laundry Management',short:'LuckyMe Laundry',
- summary:'See how a laundry service becomes a sale, cycle count and stock report.',
- note:'Illustrative shop workflow with sample values. Cycle counts are inferred from logged services and stock checks, not direct machine sensors.',
- result:'The owner can reconcile sales, wash cycles, supplies and expenses without relying on separate manual records.',
- steps:[
-  {name:'Customer chooses service',role:'person',detail:'A customer selects wash, dry or full service. The staff records what the customer needs.'},
-  {name:'Record the sale',role:'process',detail:'The app calculates the service price and saves the transaction in the daily sales record.'},
-  {name:'Count wash and dry cycles',role:'gateway',detail:'The selected service updates the recorded wash and dry counts. This is a service-based count, not a machine sensor reading.'},
-  {name:'Check supplies',role:'data',detail:'Staff compare opening and closing detergent and fabric conditioner stock with logged washes. Differences are flagged for review.'},
-  {name:'Review the day',role:'output',detail:'The owner can see sales, service activity, expenses and stock differences together.'}
- ]
-};
+import {node as n,hop as h} from '../workflow-model.mjs';
+export default {id:'laundry',cardId:'laundry',order:1,title:'LuckyMe Laundry Management',short:'LuckyMe Laundry',summary:'Watch a sale and physical stock counts converge to detect missing wash records.',note:'Illustrative data flow based on the public laundry project and its documented reconciliation rules; sample quantities are fictional.',
+nodes:[
+ n('staff','Attendant','person',-3,0,'Point of sale','Records service lines and payments at the shop.'),
+ n('sale','Sales app','gateway',-1.5,-1.6,'Sales entry','Stores full-service, wash and dry transactions.'),
+ n('rules','Cycle rules','process',0,-1.6,'Business rules','Maps full service to one wash and one dry; wash uses a standard detergent and fabcon dose.'),
+ n('counts','Stock counts','person',-1.5,1.7,'Physical inventory','Records opening, deliveries and closing counts.'),
+ n('db','Records','data',1.6,-1.6,'Persistent records','Keeps logged sales and inventory records by day.'),
+ n('reconcile','Reconciliation','process',1.1,1.4,'Variance calculation','Compares inferred standard consumable usage with logged wash cycles.','Reconcile'),
+ n('report','Daily report','output',3.2,0,'Reporting','Shows reconciled quantities or flags a discrepancy.'),
+ n('review','Manager review','review',3.2,2.1,'Correction','Investigates differences before adjusting records.','Review')],
+edges:[['staff','sale'],['staff','counts'],['sale','rules'],['rules','db'],['counts','reconcile'],['db','reconcile'],['reconcile','report'],['report','review']],
+routes:[
+{id:'balanced',label:'Stock matches sales',result:'The recorded wash count and standard stock usage match.',hops:[h('staff','sale.entered','Two full-service loads are entered.','2 × ₱198 = ₱396'),h('sale','sale.saved','The sale total is saved.','Full service × 2'),h('rules','cycles.derived','Each full service contributes one wash and one dry.','2 washes • 2 dries'),h('db','records.saved','Logged cycles are available for reporting.','logged washes: 2'),h('reconcile','logs.loaded','Reconciliation reads the logged wash total.','logged: 2'),h('counts','stock.read','Opening and closing counts supply physical usage.','20 opening − 18 closing = 2'),h('reconcile','variance.calculated','Subtract extra doses and compare with recorded washes.','2 inferred − 2 logged = 0'),h('report','report.balanced','The report shows no variance.','0 missing doses')]},
+{id:'variance',label:'Underlogged wash',result:'A manager can investigate one unrecorded wash rather than silently accepting the mismatch.',hops:[h('staff','sale.entered','Only one full-service load is recorded.','Full service × 1'),h('sale','sale.saved','The recorded sale is saved.','₱198'),h('rules','cycles.derived','The app derives one standard wash.','1 logged wash'),h('db','records.saved','The records hold the reported activity.','logged: 1'),h('reconcile','logs.loaded','Reconciliation reads logged washes.','1 expected dose'),h('counts','stock.read','Physical inventory shows two doses used.','20 opening − 18 closing = 2'),h('reconcile','variance.detected','Usage exceeds the recorded wash count.','2 inferred − 1 logged = +1','warning'),h('report','report.flagged','The daily report highlights an underlogged wash.','Variance: +1','warning'),h('review','review.requested','The manager checks sales and consumables before correcting records.','Review required','warning')]}
+]};
