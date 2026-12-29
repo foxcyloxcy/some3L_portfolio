@@ -80,5 +80,15 @@
     count.textContent=cards.filter(card=>!card.hidden).length + ' projects shown';
   }
   filters.forEach(button=>button.addEventListener('click',()=>filter(button.dataset.filter)));
+  document.addEventListener('portfolio:show-project', event => {
+    const card = cards.find(item => item.dataset.project === event.detail);
+    if (!card || busy) return;
+    event.preventDefault();
+    filter('all');
+    if (card === selected) {
+      featured.scrollIntoView({block:'start',behavior: reduced.matches?'auto':'smooth'});
+      featured.querySelector('.project-expand').focus({preventScroll:true});
+    } else show(card);
+  });
   filter('all');
 })();
