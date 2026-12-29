@@ -45,3 +45,22 @@ The pull-request workflow additionally checks the hero, navigation, filters, spo
 The existing production site is served from the separate `gh-pages` branch. This improvement is reviewed against `main`. After approval/merge, publish the approved static files and their local assets to the existing Pages branch, preserving its existing deployment configuration; do not use the legacy Vite deploy script for this standalone page without checking its output.
 
 The older React implementation and related assets remain in the repository for historical reference.
+
+
+## Interactive engineering lab
+
+The live homepage stays dependency-free. Its lab links open a separate React 18 + Vite bundle under `lab/`; individual simulations load on demand. The architecture demo defaults to accessible 2D controls and only fetches React Three Fiber / Three.js when visitors select 3D.
+
+```sh
+npm ci --legacy-peer-deps
+npm run lab:dev
+npm run lab:test
+npm run lab:build
+```
+
+- Voice: deterministic booking, timeout, and handoff with event trace.
+- Architecture: inspectable service topology and traceable routes in 2D and optional interactive 3D.
+- Documents: synthetic receipt text and extraction fixtures, field inspection and arithmetic validation; not live OCR.
+- LuckyMe: sample transactions, cycles, and detergent/fabcon count reconciliation; no live data.
+
+All demo data is synthetic, in memory, and never submitted to an external service. React state drives the interaction; no server actions, API credentials, microphone access or live AI calls. The PR workflow builds and uploads `portfolio-lab-build`, exercises each lab at three viewport widths in both themes, and tests desktop WebGL using Chromium. Publish the artifact contents to `gh-pages/lab/` (not the uncompiled source) alongside the main page changes. Keep the feature commits separate; use a merge commit rather than squash when merging.

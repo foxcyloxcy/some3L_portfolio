@@ -27,6 +27,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Install locked portfolio dependencies and build lab
+        working-directory: candidate
+        run: |
+          npm ci --no-audit --no-fund --legacy-peer-deps
+          npm run lab:test
+          npm run lab:build
+          cp -a lab-build/. lab/
+      - name: Upload deployable engineering lab
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-lab-build
+          path: candidate/lab-build
+          if-no-files-found: error
+          retention-days: 14
       - name: Static checks
         run: python3 candidate/tests/test_portfolio.py
       - name: Install isolated QA tools
@@ -46,6 +60,7 @@ jobs:
           for port in 4173 4174; do curl --fail --retry 6 --retry-delay 1 --retry-connrefused "http://127.0.0.1:$port/" > /dev/null; done
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/portfolio-qa/node_modules/playwright"
           node candidate/tests/browser-qa.cjs
+          node candidate/tests/lab-qa.cjs
           LAUNDRY_SOURCE="$GITHUB_WORKSPACE/laundry-demo" node candidate/tests/capture-laundry.cjs
           export CHROME_PATH="$(node -e "console.log(require(process.env.PLAYWRIGHT_MODULE).chromium.executablePath())")"
           LH="$RUNNER_TEMP/portfolio-qa/node_modules/.bin/lighthouse"
@@ -79,3 +94,4 @@ jobs:
           path: qa-output
           if-no-files-found: warn
           retention-days: 14
+

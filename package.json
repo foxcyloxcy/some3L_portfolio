@@ -10,7 +10,10 @@
     "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "lab:dev": "vite --config lab/vite.config.js",
+    "lab:build": "vite build --config lab/vite.config.js",
+    "lab:test": "node --test lab/tests/*.test.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^3.11.0",
