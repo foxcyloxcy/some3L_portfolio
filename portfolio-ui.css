@@ -119,3 +119,18 @@ main,footer{z-index:auto}
 :root[data-theme=day] #ambient{mask-image:linear-gradient(90deg,#000 0%,transparent 15%,transparent 85%,#000 100%);opacity:.32}
 @media(max-width:980px){.site-nav{display:flex;align-items:center;flex-direction:row;flex-wrap:wrap;min-height:64px;gap:8px;padding:10px 0}.site-nav-brand{flex:1;gap:8px}.js .nav-menu-toggle{display:block}.site-nav .navlinks{width:100%;justify-content:initial;gap:5px 17px;padding:6px 0}.js .site-nav:not([data-menu-open]) .navlinks{display:none}}
 @media(max-width:600px){:root[data-theme=day] #ambient{opacity:.17;mask-image:linear-gradient(90deg,#000,transparent 8%,transparent 92%,#000)}:root[data-theme=night] #ambient{opacity:.17}}
+
+
+/* Lab entry points remain lightweight; the React bundle is loaded on the separate lab page. */
+.lab-teaser-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.lab-teaser-heading .button{flex-shrink:0}
+.lab-teaser-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.lab-teaser{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:19px;border-radius:17px;border:1px solid var(--panel-line);background:var(--panel);box-shadow:0 10px 24px var(--shadow);transition:transform .2s,border-color .2s}
+.lab-teaser:hover{border-color:var(--accent);transform:translateY(-3px)}
+.lab-teaser-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:var(--panel-soft);color:var(--accent);font-size:1.55rem}
+.lab-teaser strong{font-size:1.06rem;line-height:1.25}
+.lab-teaser>span:not(.lab-teaser-mark){font-size:.86rem;line-height:1.5;color:var(--muted)}
+.lab-teaser small{margin-top:auto;padding-top:7px;font-weight:750;color:var(--accent)}
+@media(max-width:900px){.lab-teaser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lab-teaser-heading{display:block}.lab-teaser-heading .button{margin-top:14px}.lab-teaser-grid{gap:9px}.lab-teaser{padding:13px;gap:7px}.lab-teaser strong{font-size:.93rem}.lab-teaser>span:not(.lab-teaser-mark){font-size:.77rem}.lab-teaser small{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.lab-teaser:hover{transform:none}}
