@@ -17,7 +17,7 @@ Open http://localhost:4173/. Force a design mode with `?theme=day` or `?theme=ni
 ## Content and interactions
 
 - Original coffee-inspired day / night themes, live Philippine clock, and the existing Strava highlights.
-- Authentic repository portrait with subtle pointer movement (fine pointers only; respects reduced motion).
+- Photo-free, centered text-first hero with the existing professional tagline and project/contact links.
 - Visual project gallery, category filtering, and an expanded case-study spotlight.
 - Engineering ecosystem with links into matching case studies; illustrative flows are deliberately generic, not employer architecture diagrams.
 - Public contact email and a mail-client draft form. There is no form backend, stored submission, tracking or automatic send.
@@ -25,7 +25,7 @@ Open http://localhost:4173/. Force a design mode with `?theme=day` or `?theme=ni
 
 ## Preview artwork
 
-- `assets/lucky-portrait.webp`: optimized copy of the existing repository portrait (`src/assets/logo.png`).
+- `assets/portfolio-favicon.png` and `assets/portfolio-social.jpg`: simple LL lettermark and a text-only social preview, with no portrait.
 - `payple-preview.jpg`: existing Payple product screenshot.
 - `assets/project-element.webp`: actual calculator screenshot from `foxcyloxcy/periodic-table-calculator/docs/evidence/nacl-clear.png`.
 - `assets/project-luckyme.webp`: screenshot of the pinned original public LuckyMe application, captured from an isolated local server and seeded with synthetic sample records. It does not represent the latest production UI or actual shop records.

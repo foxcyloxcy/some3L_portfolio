@@ -55,6 +55,12 @@ class PortfolioChecks(unittest.TestCase):
     def test_portfolio_content_preserved(self):
         for item in ['CallableAI','Reloved','TalentSage','Space Impact Browser','Strava running highlights','Trophy Case','Learn · Lead · Launch']:
             self.assertIn(item,HTML)
+    def test_photo_free_hero_and_metadata(self):
+        self.assertNotIn('portrait-stage',HTML)
+        self.assertNotIn('lucky-portrait',HTML)
+        self.assertIn('assets/portfolio-favicon.png',HTML)
+        self.assertIn('assets/portfolio-social.jpg',HTML)
+        self.assertTrue((ROOT/'assets/portfolio-social.jpg').is_file())
     def test_seo(self):
         self.assertIn('rel="canonical"',HTML)
         self.assertIn('property="og:image"',HTML)
