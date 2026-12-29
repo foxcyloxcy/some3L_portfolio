@@ -126,3 +126,8 @@ main,footer{z-index:auto}
 .inquiry-form p{margin:0;font-size:.77rem}
 @media(max-width:800px){.contact-layout{grid-template-columns:1fr}.contact-details,.inquiry-form{padding:22px}}
 @media(max-width:430px){.inquiry-fields{grid-template-columns:1fr}}
+
+/* Keep decorative movement away from the reading column. */
+:root[data-theme=day] #ambient{mask-image:linear-gradient(90deg,#000 0%,transparent 15%,transparent 85%,#000 100%);opacity:.32}
+@media(max-width:980px){.site-nav{display:flex;align-items:center;flex-direction:row;flex-wrap:wrap;min-height:64px;gap:8px;padding:10px 0}.site-nav-brand{flex:1;gap:8px}.js .nav-menu-toggle{display:block}.site-nav .navlinks{width:100%;justify-content:initial;gap:5px 17px;padding:6px 0}.js .site-nav:not([data-menu-open]) .navlinks{display:none}}
+@media(max-width:600px){:root[data-theme=day] #ambient{opacity:.17;mask-image:linear-gradient(90deg,#000,transparent 8%,transparent 92%,#000)}:root[data-theme=night] #ambient{opacity:.17}}
