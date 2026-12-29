@@ -24,7 +24,7 @@ fs.mkdirSync(output,{recursive:true});
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'no horizontal overflow at '+viewport.name);
         await page.screenshot({path:path.join(output,viewport.name+'-'+theme+'-hero.png')});
         if(viewport.width<=980) {
-          const toggle=page.getByRole('button',{name:'Menu',exact:true});
+          const toggle=page.locator('.nav-menu-toggle');
           await toggle.click();
           assert.equal(await toggle.getAttribute('aria-expanded'),'true');
           await page.locator('.navlinks a[href="#projects"]').click();
