@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
@@ -17,9 +17,16 @@ jobs:
         with:
           ref: 24a96bdcc3eb9eb2147a109779e445d9245c131d
           path: baseline
+      - name: Check out the public LuckyMe demo source
+        uses: actions/checkout@v4
+        with:
+          repository: foxcyloxcy/luckyme-laundry
+          ref: b4a5afca90efda0597d176ce43b3e1964803a697
+          path: laundry-demo
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - name: Static checks
         run: python3 candidate/tests/test_portfolio.py
       - name: Install isolated QA tools
@@ -39,6 +46,7 @@ jobs:
           for port in 4173 4174; do curl --fail --retry 6 --retry-delay 1 --retry-connrefused "http://127.0.0.1:$port/" > /dev/null; done
           export PLAYWRIGHT_MODULE="$RUNNER_TEMP/portfolio-qa/node_modules/playwright"
           node candidate/tests/browser-qa.cjs
+          LAUNDRY_SOURCE="$GITHUB_WORKSPACE/laundry-demo" node candidate/tests/capture-laundry.cjs
           export CHROME_PATH="$(node -e "console.log(require(process.env.PLAYWRIGHT_MODULE).chromium.executablePath())")"
           LH="$RUNNER_TEMP/portfolio-qa/node_modules/.bin/lighthouse"
           for device in mobile desktop; do
